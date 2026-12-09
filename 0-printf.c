@@ -2,16 +2,16 @@
 
 /**
  * _printf - produces output according to a format
- * @format: format string containing the characters to print
+ * @format: a character string
  *
- * Return: number of characters printed
+ * Return: number of characters printed, or -1 for errors
  */
 int _printf(const char *format, ...)
 {
 	va_list args;
 	int charcount = 0;
 	int stringtrav = 0;
-	char character;
+	unsigned char character;
 	char *string;
 	int argstring;
 
@@ -20,7 +20,6 @@ int _printf(const char *format, ...)
 
 	va_start(args, format);
 
-	/* string traversal */
 	while (format[stringtrav] != '\0')
 	{
 		if (format[stringtrav] != '%')
@@ -29,32 +28,28 @@ int _printf(const char *format, ...)
 			charcount++;
 		}
 		else
+		{
 			if (format[stringtrav + 1] == '\0')
 			{
 				va_end(args);
 				return (-1);
 			}
-		{
 			switch (format[stringtrav + 1])
 			{
-			case '%':
-				write(1, &format[stringtrav], 1);
-				charcount++;
-				stringtrav++;
-				break;
 			case 'c':
 				character = va_arg(args, int);
 				write(1, &character, 1);
 				charcount++;
 				stringtrav++;
 				break;
+
 			case 's':
 				string = va_arg(args, char *);
 				argstring = 0;
+
 				if (string == NULL)
-				{
 					string = "(null)";
-				}
+
 				while (string[argstring] != '\0')
 				{
 					write(1, &string[argstring], 1);
@@ -63,15 +58,18 @@ int _printf(const char *format, ...)
 				}
 				stringtrav++;
 				break;
-			default:
+
+			case '%':
 				write(1, &format[stringtrav], 1);
 				charcount++;
-				if (format[stringtrav + 1] != '\0')
-				{
-					write(1, &format[stringtrav + 1], 1);
-					charcount++;
-					stringtrav++;
-				}
+				stringtrav++;
+				break;
+
+			default:
+				write(1, &format[stringtrav], 1);
+				write(1, &format[stringtrav + 1], 1);
+				charcount += 2;
+				stringtrav++;
 				break;
 			}
 		}
@@ -79,6 +77,5 @@ int _printf(const char *format, ...)
 	}
 
 	va_end(args);
-
 	return (charcount);
 }
