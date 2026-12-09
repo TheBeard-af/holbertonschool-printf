@@ -15,6 +15,9 @@ int _printf(const char *format, ...)
 	char *string;
 	int argstring;
 
+	if (format == NULL)
+	return (-1);
+
 	va_start(args, format);
 
 	/* string traversal */
