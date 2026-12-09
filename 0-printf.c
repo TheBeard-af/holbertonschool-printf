@@ -29,6 +29,11 @@ int _printf(const char *format, ...)
 			charcount++;
 		}
 		else
+			if (format[stringtrav + 1] == '\0')
+			{
+				va_end(args);
+				return (-1);
+			}
 		{
 			switch (format[stringtrav + 1])
 			{
