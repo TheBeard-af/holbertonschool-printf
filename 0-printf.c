@@ -43,9 +43,11 @@ int _printf(const char *format, ...)
 	unsigned char character;
 	char *string;
 	int argstring;
+	int number;
+	unsigned int magnitude;
 
 	if (format == NULL)
-	return (-1);
+		return (-1);
 
 	va_start(args, format);
 
