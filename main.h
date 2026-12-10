@@ -5,5 +5,6 @@
 #include <unistd.h>
 
 int _printf(const char *format, ...);
+int _print_number(unsigned int number);
 
 #endif

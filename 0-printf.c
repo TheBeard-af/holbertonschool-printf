@@ -1,6 +1,35 @@
 #include "main.h"
 
 /**
+ * _print_number - prints an unsigned integer
+ * @number: number to print
+ *
+ * Return: number of digits printed
+ */
+int _print_number(unsigned int number)
+{
+	int count = 0;
+	unsigned int digit;
+	char character;
+
+	if (number < 10)
+	{
+		character = number + '0';
+		write(1, &character, 1);
+		return (1);
+	}
+
+	count = _print_number(number / 10);
+
+	digit = number % 10;
+	character = digit + '0';
+	write(1, &character, 1);
+
+	count++;
+	return (count);
+}
+
+/**
  * _printf - produces output according to a format
  * @format: a character string
  *
@@ -56,6 +85,24 @@ int _printf(const char *format, ...)
 					charcount++;
 					argstring++;
 				}
+				stringtrav++;
+				break;
+			case 'd':
+			case 'i':
+				number = va_arg(args, int);
+
+				if (number < 0)
+				{
+					write(1, "-", 1);
+					charcount++;
+					magnitude = -(unsigned int)number;
+				}
+				else
+				{
+					magnitude = number;
+				}
+
+				charcount += _print_number(magnitude);
 				stringtrav++;
 				break;
 
