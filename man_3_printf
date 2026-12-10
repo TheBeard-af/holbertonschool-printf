@@ -1,0 +1,115 @@
+.TH _PRINTF 3 "2026-12-10" "Holberton School" "Library Functions Manual"
+
+.SH NAME
+_printf \- produce formatted output
+
+.SH SYNOPSIS
+.nf
+.B #include "main.h"
+
+.BI "int _printf(const char *" format ", ...);"
+.fi
+
+.SH DESCRIPTION
+The
+.BR _printf ()
+function writes formatted output to standard output.
+
+Ordinary bytes in the format string are written unchanged.
+Conversion specifications begin with a percent sign and may consume
+additional arguments.
+
+No newline is appended automatically.
+
+.SS Conversion specifiers
+
+.TP
+.B %c
+Convert an int argument to unsigned char and write one byte.
+
+.TP
+.B %s
+Write a null-terminated string, excluding its terminating null byte.
+A null pointer is displayed as (null).
+
+.TP
+.BR %d ", " %i
+Write an int argument as a signed decimal integer.
+Negative values are preceded by a minus sign.
+The full range from INT_MIN to INT_MAX is supported.
+
+.TP
+.B %%
+Write a literal percent sign without consuming an argument.
+
+.PP
+Unrecognised conversions are written literally without consuming an
+argument.
+
+.SH PARAMETERS
+
+.TP
+.I format
+A null-terminated format string.
+
+.TP
+.I ...
+Arguments corresponding to the conversion specifications.
+
+.SH RETURN VALUE
+Returns the output byte count, including any minus signs and explicitly
+printed null bytes, but excluding string terminators.
+
+An empty format returns zero.
+
+Returns \-1 for a null format pointer or an incomplete trailing percent
+sign.
+
+.SH ERRORS
+A trailing percent sign may cause an error after partial output.
+
+Missing arguments or arguments of incompatible types may cause
+undefined behaviour.
+
+.SH STANDARDS
+A project-specific subset of
+.BR printf (3).
+
+.SH CAVEATS
+Flags, field width, precision, length modifiers and other conversion
+specifiers are not implemented.
+
+.SH BUGS
+The current implementation does not check the return value of
+.BR write (2).
+Consequently, the reported count may differ from the number of bytes
+successfully written.
+
+.SH EXAMPLES
+.nf
+#include "main.h"
+
+int main(void)
+{
+        _printf("Hello, %s!\en", "world");
+        _printf("Number: %d\en", -42);
+        _printf("Character: %c\en", 'A');
+        _printf("Progress: %i%%\en", 100);
+        return (0);
+}
+.fi
+
+.PP
+Output:
+
+.nf
+Hello, world!
+Number: -42
+Character: A
+Progress: 100%
+.fi
+
+.SH SEE ALSO
+.BR write (2),
+.BR printf (3),
+.BR stdarg (3)
